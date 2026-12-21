@@ -2,6 +2,11 @@
 
 All notable changes to `k-proc-signal` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `is_signaled`, `is_exited`, `signal_name`, `send_signal`, `terminate`, and `kill` to complete the signal-to-event API.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
