@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `cfc1377047d9cd4f544cafbaee41a513d4cfe476`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `41a11bbbc44cb1a9447553bca0eb583e7e5b5731`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为对已接管的子进程轮询，并把 129 至 159 退出码解释为可能的信号。标准库无法区分同码主动退出，不监听本进程信号。
 - [独立判据及枚举](model.k) 生成 258 个观察值，期望为真的有 256 个，为假的有 2 个。
 - 输入边界为全部退出码及相邻非法值，成功消费只允许一次。
-- 契约文件 SHA-256 为 `84f33f806c5fc6565a414cbdbde9c280b1731bf476a9d9100757abe83a20f70a`。
+- 契约文件 SHA-256 为 `3e6f004d002af525b2e43fc737ecc32bbf05ddc25543f74db4dc2a6a66377689`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    c.code = code; c.signal = if code > 128 && code <= 159 { code - 128 } else { -1 }; c.done = true; return true;` 改为 `    c.code = code; c.signal = if code >= 128 && code <= 159 { code - 128 } else { -1 }; c.done = true; return true;` 后，第 129 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `c.signal = if code > 128 && code <= 159 { code - 128 } else { -1 };` 改为 `c.signal = if code >= 128 && code <= 159 { code - 128 } else { -1 };` 后，第 129 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
